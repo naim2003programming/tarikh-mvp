@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarikh (তারিখ) — Custom Multi-Calendar & Local Photography Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Top Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" data-view="home">
+        <span class="brand-mark">তা</span>
+        <div>
+          <span class="brand-title">Tarikh <small>তারিখ</small></span>
+          <span class="brand-sub">Every calendar page holds a story</span>
+        </div>
+      </a>
+
+      <button id="btn-mobile-menu" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+
+      <nav id="nav-links" class="nav-links">
+        <button class="nav-btn active" data-view="home">Home</button>
+        <button class="nav-btn" data-view="studio">Canvas Studio</button>
+        <button class="nav-btn" data-view="marketplace">Marketplace</button>
+        <button class="nav-btn" data-view="tracker">Order Tracker</button>
+        <button class="nav-btn" data-view="artist">Artist Portal</button>
+        <button class="nav-btn" data-view="admin">Admin</button>
+        <button class="nav-btn nav-research" data-view="benchmarks">Benchmarks</button>
+      </nav>
+
+      <div class="nav-auth">
+        <span id="user-pill" class="user-pill hidden"></span>
+        <button id="btn-open-auth" class="btn btn-primary btn-sm">Sign In / Join</button>
+        <button id="btn-logout" class="btn btn-outline btn-sm hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ===================================================== -->
+    <!-- VIEW 1: HOMEPAGE                                      -->
+    <!-- ===================================================== -->
+    <section id="view-home" class="view active">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">DIGITAL HERITAGE &bull; MULTI-SCRIPT CALENDAR ENGINE</span>
+          <h1>Where every calendar page holds a <em>Bangladeshi story.</em></h1>
+          <p class="hero-desc">
+            A full-stack double-sided platform connecting B2B corporate buyers, hospitals, schools, and individuals with verified local photographers—powered by deterministic <strong>Gregorian + Bangla (1433 BS) + Hijri (1448 AH)</strong> synchronization and automated artist royalties.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-goto="studio">Launch Live Studio (Guest Demo)</button>
+            <button class="btn btn-outline btn-lg" data-goto="marketplace">Explore Verified Art</button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <strong>3 Scripts</strong>
+              <span>Gregorian &bull; Bangla &bull; Hijri</span>
+            </div>
+            <div class="metric-chip">
+              <strong>~86% WebP</strong>
+              <span>Sharp Media Pipeline</span>
+            </div>
+            <div class="metric-chip">
+              <strong>1 – 10,000+</strong>
+              <span>B2C to Corporate Bulk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-calendar-card">
+            <div class="hero-cal-img-wrap">
+              <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Kaptai Lake Bangladesh" />
+              <span class="hero-cal-tag">BANGLADESH HERITAGE &bull; VERIFIED ARTIST</span>
+            </div>
+            <div class="hero-cal-body">
+              <div class="hero-cal-head">
+                <div>
+                  <strong>MAY 2026</strong>
+                  <small class="bn-text">বৈশাখ–জ্যৈষ্ঠ ১৪৩৩ &bull; ذو القعدة ١٤٤٧</small>
+                </div>
+                <span class="badge-green">HYBRID MODE</span>
+              </div>
+              <div class="mini-grid">
+                <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+                <span class="muted">26</span><span class="muted">27</span><span class="muted">28</span><span class="muted">29</span><span class="muted">30</span>
+                <span class="hi">1<small>১৮</small></span><span>2<small>১৯</small></span>
+                <span>3<small>২০</small></span><span>4<small>২১</small></span><span>5<small>২২</small></span><span>6<small>২৩</small></span><span>7<small>২৪</small></span><span>8<small>২৫</small></span><span>9<small>২৬</small></span>
+              </div>
+              <div class="hero-cal-foot">
+                <span>Photo by <strong>Tanvir Ahmed</strong> (Pro Tier)</span>
+                <button class="link-btn" data-goto="studio">Customize this &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Pillars -->
+      <div class="container section-block">
+        <div class="section-header">
+          <span class="eyebrow">FOUR PRODUCT PILLARS</span>
+          <h2>One platform built for every calendar buyer</h2>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card" data-preset="Corporate & Healthcare">
+            <div class="pillar-icon bg-terracotta">01</div>
+            <h3>Corporate &amp; Healthcare</h3>
+            <p>10,000+ unit bulk orders with logo placement, 12 hospital department pages, emergency hotlines, and scannable doctor booking QR codes.</p>
+            <span class="pillar-cta">Open Corporate Preset &rarr;</span>
+          </article>
+          <article class="pillar-card" data-preset="Personalization">
+            <div class="pillar-icon bg-forest">02</div>
+            <h3>1 / 7 / 12 / 30 Studio</h3>
+            <p>Design wall posters (1), weekly planners (7), classic monthly (12), or daily memory (30) layouts using marketplace art or personal photos.</p>
+            <span class="pillar-cta">Open Personal Studio &rarr;</span>
+          </article>
+          <article class="pillar-card" data-preset="Academic & Institutional">
+            <div class="pillar-icon bg-slate">03</div>
+            <h3>Academic &amp; Institutional</h3>
+            <p>Built-in school exam routines, university 3–4 month semester trackers, drop deadlines, and verified campus photography.</p>
+            <span class="pillar-cta">Open Academic Preset &rarr;</span>
+          </article>
+          <article class="pillar-card" data-preset="Multi-Faith">
+            <div class="pillar-icon bg-ochre">04</div>
+            <h3>Multi-Faith &amp; Multi-Language</h3>
+            <p>One-click Pure Bangla, Pure Arabic, Pure English, or Hybrid overlays with Salat, Suhoor/Iftar timings, Puja tithis, and BD holidays.</p>
+            <span class="pillar-cta">Open Hybrid Preset &rarr;</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Journey & Quality Assurance Strip -->
+      <div class="container section-block">
+        <div class="dual-banner">
+          <div class="banner-box">
+            <span class="eyebrow">BUYER JOURNEY</span>
+            <h3>Sign-up to delivery in 5 steps</h3>
+            <ol class="step-list">
+              <li><strong>Pick Artwork:</strong> Browse verified Bangladeshi photography or upload your own.</li>
+              <li><strong>Select Format:</strong> Wall (1), Weekly (7), Monthly (12), or Daily (30) layouts.</li>
+              <li><strong>Choose Script:</strong> English, Bangla (1433 BS), Arabic (1448 AH), or Hybrid.</li>
+              <li><strong>Brand &amp; Sync:</strong> Add company slogans, hospital QR codes, or exam schedules.</li>
+              <li><strong>Order &amp; Track:</strong> Real-time 4-stage fulfillment from approval to delivery.</li>
+            </ol>
+          </div>
+          <div class="banner-box banner-dark">
+            <span class="eyebrow light">MARKETPLACE GOVERNANCE</span>
+            <h3>Two-tier artist verification protects quality</h3>
+            <div class="tier-compare">
+              <div>
+                <h4>Pro / Featured</h4>
+                <ul>
+                  <li>Verified blue badge after admin phone call</li>
+                  <li>Instant publish with zero review queue</li>
+                  <li>Custom royalty pricing &amp; campus gig access</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Basic / Emerging</h4>
+                <ul>
+                  <li>Admin moderation queue for quality &amp; copyright</li>
+                  <li>Automated Sharp WebP + watermark protection</li>
+                  <li>SHA-256 provenance hash on every upload</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 2: LIVE MULTI-CALENDAR CANVAS STUDIO             -->
+    <!-- ===================================================== -->
+    <section id="view-studio" class="view">
+      <div class="container">
+        <div class="view-top-bar">
+          <div>
+            <span class="eyebrow">INTERACTIVE DESIGN ENGINE</span>
+            <h2>Tarikh Live Canvas Studio</h2>
+          </div>
+          <div class="studio-top-actions">
+            <button id="btn-export-png" class="btn btn-outline btn-sm">Download Preview (PNG)</button>
+            <button id="btn-preview-invoice" class="btn btn-outline btn-sm">Invoice Preview</button>
+          </div>
+        </div>
+
+        <div class="studio-layout">
+          <!-- Left Controls -->
+          <aside class="studio-controls">
+            <div class="control-group">
+              <label>1. Product Pillar Preset</label>
+              <select id="st-pillar">
+                <option value="Personalization">Personalization Studio (B2C)</option>
+                <option value="Corporate & Healthcare">Corporate &amp; Healthcare (B2B)</option>
+                <option value="Academic & Institutional">Academic &amp; Institutional</option>
+                <option value="Multi-Faith">Multi-Faith &amp; Heritage Edition</option>
+              </select>
+            </div>
+
+            <div class="control-row-2">
+              <div class="control-group">
+                <label>2. Layout Format</label>
+                <select id="st-layout">
+                  <option value="12-Monthly">12 — Classic Monthly</option>
+                  <option value="1-Wall">1 — Wall Poster</option>
+                  <option value="7-Weekly">7 — Weekly Planner</option>
+                  <option value="30-Daily">30 — Daily Memory</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label>3. Month (2026)</label>
+                <select id="st-month">
+                  <option value="0">January 2026</option>
+                  <option value="1">February 2026</option>
+                  <option value="2">March 2026</option>
+                  <option value="3">April 2026 (Pohela Boishakh)</option>
+                  <option value="4" selected>May 2026</option>
+                  <option value="5">June 2026</option>
+                  <option value="6">July 2026</option>
+                  <option value="7">August 2026</option>
+                  <option value="8">September 2026</option>
+                  <option value="9">October 2026 (Durga Puja)</option>
+                  <option value="10">November 2026</option>
+                  <option value="11">December 2026 (Victory Day)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>4. Multi-Calendar Language Mode</label>
+              <div class="seg-control" id="lang-switcher">
+                <button type="button" class="seg-btn active" data-lang="Hybrid">Hybrid</button>
+                <button type="button" class="seg-btn" data-lang="English">English</button>
+                <button type="button" class="seg-btn" data-lang="Bangla">বাংলা</button>
+                <button type="button" class="seg-btn" data-lang="Arabic">العربية</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>5. Artwork Source (Marketplace or Personal Upload)</label>
+              <select id="st-photo-select"></select>
+              <label class="file-upload-mini">
+                <span>+ Or upload your personal photo (local preview)</span>
+                <input type="file" id="st-custom-upload" accept="image/*" />
+              </label>
+            </div>
+
+            <div class="control-group">
+              <label>6. Modules &amp; Cultural Sync</label>
+              <div class="checkbox-stack">
+                <label class="check-item"><input type="checkbox" id="st-faith" checked /> Multi-Faith Module (Salat, Suhoor/Iftar, Puja)</label>
+                <label class="check-item"><input type="checkbox" id="st-holidays" checked /> Sync BD Public Holidays &amp; Global Days</label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>7. Corporate / Hospital / Academic Overlay</label>
+              <input type="text" id="st-org" placeholder="Org / Brand Name (e.g., Eastern Bank PLC)" value="Tarikh Heritage Studio" />
+              <input type="text" id="st-slogan" placeholder="Slogan / Motto" value="Where every calendar page holds a story" />
+
+              <div class="control-row-2">
+                <select id="st-dept">
+                  <option value="">-- Hospital Dept (Optional) --</option>
+                </select>
+                <input type="text" id="st-hotline" placeholder="Hotline (e.g., 10678)" />
+              </div>
+
+              <input type="url" id="st-qr-url" placeholder="Doctor Appointment / Brand QR URL" />
+
+              <div class="control-row-2">
+                <select id="st-academic">
+                  <option value="none">No Academic Routine</option>
+                  <option value="school">School Exam Routine</option>
+                  <option value="university">University Semester Tracker</option>
+                </select>
+                <input type="text" id="st-reminder" placeholder="Date 17 Note (e.g., Birthday)" />
+              </div>
+            </div>
+
+            <!-- Bulk Order & Checkout Box -->
+            <div class="order-box">
+              <div class="order-box-head">
+                <strong>Bulk Order &amp; Royalty Calculator</strong>
+                <span id="tier-badge" class="badge-terracotta">B2C Standard</span>
+              </div>
+              <div class="qty-presets">
+                <button type="button" class="qty-pill" data-qty="1">1</button>
+                <button type="button" class="qty-pill" data-qty="100">100</button>
+                <button type="button" class="qty-pill" data-qty="1000">1,000</button>
+                <button type="button" class="qty-pill" data-qty="10000">10,000+</button>
+              </div>
+              <div class="control-row-2">
+                <div>
+                  <small>Units</small>
+                  <input type="number" id="st-qty" min="1" max="100000" value="1" />
+                </div>
+                <div class="price-summary">
+                  <small>Unit: <strong id="calc-unit">৳550</strong></small>
+                  <div class="total-price" id="calc-total">৳550</div>
+                  <small class="royalty-note">Artist Royalty: <strong id="calc-royalty">৳55</strong></small>
+                </div>
+              </div>
+              <button id="btn-place-order" class="btn btn-primary btn-full">Place Order &amp; Save to MongoDB</button>
+            </div>
+          </aside>
+
+          <!-- Right Live Calendar Preview -->
+          <div class="studio-canvas-wrap">
+            <div id="calendar-preview-card" class="cal-sheet">
+              <!-- Top Brand Ribbon -->
+              <div class="cal-brand-bar">
+                <div class="cal-brand-left">
+                  <span class="cal-logo-dot">তা</span>
+                  <div>
+                    <h3 id="pv-org">Tarikh Heritage Studio</h3>
+                    <p id="pv-slogan">Where every calendar page holds a story</p>
+                  </div>
+                </div>
+                <div class="cal-brand-right">
+                  <span id="pv-layout-badge" class="badge-green">12-Monthly</span>
+                  <span id="pv-lang-badge" class="badge-outline">Hybrid</span>
+                </div>
+              </div>
+
+              <!-- Artwork Hero -->
+              <div class="cal-art-stage">
+                <img id="pv-image" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="Calendar Artwork" crossorigin="anonymous" />
+                <div class="cal-art-overlay">
+                  <div>
+                    <strong id="pv-art-title">Misty Morning at Kaptai Lake</strong>
+                    <span id="pv-art-credit">Verified Artist: Tanvir Ahmed &bull; Provenance Verified</span>
+                  </div>
+                  <span id="pv-dept-tag" class="dept-tag hidden"></span>
+                </div>
+              </div>
+
+              <!-- Layout Variant Strip (Visible for 1/7/30 modes) -->
+              <div id="pv-layout-strip" class="layout-strip hidden"></div>
+
+              <!-- Multi-Calendar Month Heading -->
+              <div class="cal-month-banner">
+                <div>
+                  <h2 id="pv-primary-month">May 2026</h2>
+                  <div id="pv-secondary-months" class="secondary-months"></div>
+                </div>
+                <div id="pv-holiday-pill" class="holiday-pill hidden"></div>
+              </div>
+
+              <!-- Dynamic 7-Column Date Grid -->
+              <div id="pv-weekdays" class="cal-weekdays"></div>
+              <div id="pv-grid" class="cal-days-grid"></div>
+
+              <!-- Footer Modules: Faith + Healthcare QR + Academic -->
+              <div class="cal-footer-modules">
+                <div id="pv-faith-box" class="cal-mod-card">
+                  <strong>Multi-Faith &amp; Daily Timings (BST)</strong>
+                  <div id="pv-faith-content" class="mod-text"></div>
+                </div>
+                <div id="pv-academic-box" class="cal-mod-card hidden">
+                  <strong>Academic Routine Sync</strong>
+                  <div id="pv-academic-content" class="mod-text"></div>
+                </div>
+                <div id="pv-qr-box" class="cal-mod-card qr-card hidden">
+                  <img id="pv-qr-img" alt="Doctor / Brand QR" />
+                  <div>
+                    <strong>Scan for Booking / Info</strong>
+                    <div id="pv-hotline-text" class="mod-text"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 3: PHOTOGRAPHY MARKETPLACE                       -->
+    <!-- ===================================================== -->
+    <section id="view-marketplace" class="view">
+      <div class="container">
+        <div class="view-top-bar">
+          <div>
+            <span class="eyebrow">VERIFIED LOCAL ARTISTS &bull; COMPOUND INDEXED</span>
+            <h2>Bangladeshi Photography Marketplace</h2>
+          </div>
+          <span id="mp-latency-pill" class="badge-green">Indexed Query: -- ms</span>
+        </div>
+
+        <div class="filter-bar" id="mp-filters">
+          <button class="filter-btn active" data-cat="All">All Categories</button>
+          <button class="filter-btn" data-cat="Nature">Nature</button>
+          <button class="filter-btn" data-cat="Heritage">Heritage</button>
+          <button class="filter-btn" data-cat="Wildlife">Wildlife</button>
+          <button class="filter-btn" data-cat="Cityscapes">Cityscapes</button>
+          <button class="filter-btn" data-cat="Campus">Campus</button>
+          <button class="filter-btn" data-cat="Healthcare">Healthcare</button>
+        </div>
+
+        <div id="mp-grid" class="photo-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 4: REAL-TIME ORDER TRACKING PIPELINE             -->
+    <!-- ===================================================== -->
+    <section id="view-tracker" class="view">
+      <div class="container">
+        <div class="view-top-bar">
+          <div>
+            <span class="eyebrow">REAL-TIME FULFILLMENT</span>
+            <h2>Order Tracking Pipeline</h2>
+          </div>
+        </div>
+
+        <div class="track-search-card">
+          <input type="text" id="track-code-input" placeholder="Enter Order Code (e.g., TRK-2026-0842 or TRK-2026-0915)" value="TRK-2026-0842" />
+          <button id="btn-track-order" class="btn btn-primary">Track Live Status</button>
+        </div>
+
+        <div id="track-result" class="track-result-card hidden"></div>
+
+        <div class="section-block-sm">
+          <div class="section-subhead">
+            <h3>My Order History (MongoDB Live)</h3>
+            <span class="muted-text" id="my-orders-hint">Sign in as Buyer or Admin to manage &amp; cancel orders.</span>
+          </div>
+          <div id="my-orders-list" class="orders-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 5: TWO-TIER ARTIST PORTAL                        -->
+    <!-- ===================================================== -->
+    <section id="view-artist" class="view">
+      <div class="container">
+        <div class="view-top-bar">
+          <div>
+            <span class="eyebrow">CREATOR ROYALTY DASHBOARD</span>
+            <h2>Verified Photographer Portal</h2>
+          </div>
+        </div>
+
+        <div id="artist-auth-gate" class="gate-card">
+          <h3>Sign in with a Photographer Account</h3>
+          <p>Test both tiers of Tarikh's governance workflow—instant publishing for verified Pro artists, or phone-verification lock for Basic artists.</p>
+          <div class="gate-actions">
+            <button class="btn btn-primary demo-login-btn" data-email="pro@tarikh.com">Demo Login: Verified Pro Artist</button>
+            <button class="btn btn-outline demo-login-btn" data-email="basic@tarikh.com">Demo Login: Unverified Basic Artist</button>
+          </div>
+        </div>
+
+        <div id="artist-dashboard" class="hidden">
+          <div id="artist-lock-banner" class="alert-banner hidden"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span>Verification &amp; Tier</span>
+              <strong id="art-kpi-tier">--</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Total Prints Licensed</span>
+              <strong id="art-kpi-prints">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Total Royalties Earned</span>
+              <strong id="art-kpi-earnings">৳0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Dedicated Portfolio URL</span>
+              <strong id="art-kpi-slug" class="small-code">--</strong>
+            </div>
+          </div>
+
+          <div class="artist-work-grid">
+            <form id="photo-upload-form" class="panel-card">
+              <h3>Upload Artwork (Sharp WebP + Watermark Pipeline)</h3>
+              <p class="muted-text">Raw uploads are automatically converted to WebP, watermarked with your artist credit, and stamped with a SHA-256 provenance hash.</p>
+              <div class="control-group">
+                <label>Artwork Title</label>
+                <input type="text" id="up-title" required placeholder="e.g., Sunset Boats on Karnaphuli" />
+              </div>
+              <div class="control-row-2">
+                <div class="control-group">
+                  <label>Category</label>
+                  <select id="up-category">
+                    <option value="Nature">Nature</option>
+                    <option value="Heritage">Heritage</option>
+                    <option value="Wildlife">Wildlife</option>
+                    <option value="Cityscapes">Cityscapes</option>
+                    <option value="Campus">Campus</option>
+                    <option value="Healthcare">Healthcare</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label>Base License Price (BDT)</label>
+                  <input type="number" id="up-price" value="600" min="150" />
+                </div>
+              </div>
+              <div class="control-group">
+                <label>Location &amp; Story</label>
+                <input type="text" id="up-location" placeholder="Location (e.g., Chattogram)" />
+                <input type="text" id="up-story" placeholder="Short cultural story behind this photograph" />
+              </div>
+              <div class="control-group">
+                <label>Select Image File (JPG / PNG / WebP)</label>
+                <input type="file" id="up-file" accept="image/*" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Compress to WebP &amp; Publish</button>
+              <div id="upload-metrics-result" class="metrics-pill-box hidden"></div>
+            </form>
+
+            <div class="panel-card">
+              <h3>My Uploaded Portfolio</h3>
+              <div id="artist-photos-list" class="mini-photo-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 6: ADMIN GOVERNANCE PANEL                        -->
+    <!-- ===================================================== -->
+    <section id="view-admin" class="view">
+      <div class="container">
+        <div class="view-top-bar">
+          <div>
+            <span class="eyebrow">MODERATION &amp; FULFILLMENT CONTROL</span>
+            <h2>Admin Governance Console</h2>
+          </div>
+        </div>
+
+        <div id="admin-auth-gate" class="gate-card">
+          <h3>Admin Authorization Required</h3>
+          <p>Verify photographer phone applications, assign Pro/Basic tiers, approve submitted photos, and advance orders across the 4-stage pipeline.</p>
+          <button class="btn btn-primary demo-login-btn" data-email="admin@tarikh.com">Demo Login: Platform Admin</button>
+        </div>
+
+        <div id="admin-dashboard" class="hidden">
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Total Users</span><strong id="adm-users">0</strong></div>
+            <div class="kpi-card"><span>Pending Photo Reviews</span><strong id="adm-pending">0</strong></div>
+            <div class="kpi-card"><span>Total Orders</span><strong id="adm-orders">0</strong></div>
+            <div class="kpi-card"><span>Gross Revenue / Royalties</span><strong id="adm-rev">৳0</strong></div>
+          </div>
+
+          <div class="panel-card table-panel">
+            <h3>1. Photographer Phone Verification &amp; Tier Assignment</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Artist</th><th>Phone</th><th>Status</th><th>Tier</th><th>Action</th></tr>
+                </thead>
+                <tbody id="adm-photographers-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card table-panel">
+            <h3>2. Artwork Quality &amp; Copyright Review Queue</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Artwork</th><th>Artist</th><th>WebP / Hash</th><th>Status</th><th>Moderation</th></tr>
+                </thead>
+                <tbody id="adm-photos-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card table-panel">
+            <h3>3. Order Fulfillment Pipeline Control</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Order Code</th><th>Buyer / Org</th><th>Spec &amp; Qty</th><th>Total</th><th>Pipeline Stage</th></tr>
+                </thead>
+                <tbody id="adm-orders-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 7: SYSTEMS BENCHMARKS & RESEARCH NOTES           -->
+    <!-- ===================================================== -->
+    <section id="view-benchmarks" class="view">
+      <div class="container">
+        <div class="view-top-bar">
+          <div>
+            <span class="eyebrow">SYSTEMS ENGINEERING &amp; RESEARCH EVALUATION</span>
+            <h2>Live Architecture Benchmarks</h2>
+          </div>
+          <button id="btn-run-bench" class="btn btn-primary btn-sm">Re-run Live Benchmark</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>MongoDB Compound Index Query</span>
+            <strong id="bm-db">-- ms</strong>
+            <small>{ category: 1, salesCount: -1 }</small>
+          </div>
+          <div class="kpi-card">
+            <span>In-Memory Cache Read Latency</span>
+            <strong id="bm-cache">-- ms</strong>
+            <small>Holidays &amp; Faith Metadata</small>
+          </div>
+          <div class="kpi-card">
+            <span>Avg Sharp WebP Compression</span>
+            <strong id="bm-webp">--%</strong>
+            <small>Bandwidth Reduction + Watermark</small>
+          </div>
+          <div class="kpi-card">
+            <span>Provenance &amp; Records</span>
+            <strong id="bm-counts">--</strong>
+            <small>SHA-256 Digest per Upload</small>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Research &amp; Engineering Framing (Cultural Computing &amp; Web Systems)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Research Dimension</th><th>Implemented Mechanism in MVP</th><th>Measurable Outcome / Next Research Step</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Multi-Script Calendar Alignment</strong></td>
+                  <td>Deterministic Gregorian + Revised Bangladesh Bangla (1433 BS) + Hijri (1448 AH) overlay engine in JS</td>
+                  <td>Supports zero-latency 4-mode switching (Hybrid/BN/AR/EN); enables HCI readability studies on multi-script calendars.</td>
+                </tr>
+                <tr>
+                  <td><strong>Media Optimization &amp; Provenance</strong></td>
+                  <td>Node.js <code>Sharp</code> WebP pipeline + SVG artist credit watermark + SHA-256 file-author digest</td>
+                  <td>Reduces storage/transfer payload by ~85% while maintaining auditable copyright attribution.</td>
+                </tr>
+                <tr>
+                  <td><strong>Query &amp; Cache Performance</strong></td>
+                  <td>MongoDB Atlas compound indexing + TTL in-memory cache layer (Redis-compatible interface)</td>
+                  <td>Sub-millisecond metadata hits; scalable horizontally to Redis Cluster &amp; Cloudflare R2 CDN in production.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Tarikh (তারিখ)</strong> &mdash; Custom Calendar &amp; Local Photography Marketplace
+      </div>
+      <div class="muted-text">
+        CSE 242 Web Development Project &bull; Built by Md Omar Faruk Naim (ID: 242021312)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================== -->
+  <!-- AUTH MODAL (LOGIN & REGISTRATION WITH VALIDATION)     -->
+  <!-- ===================================================== -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-auth">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign In</button>
+        <button class="auth-tab" data-tab="register">Create Account</button>
+      </div>
+
+      <div id="auth-error" class="form-error hidden"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="control-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" required placeholder="buyer@tarikh.com" />
+        </div>
+        <div class="control-group">
+          <label>Password</label>
+          <input type="password" id="login-password" required placeholder="Minimum 6 characters" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+        <div class="demo-creds">
+          <small>Quick Demo Accounts (Password: <code>123456</code>):</small>
+          <div class="demo-btn-row">
+            <button type="button" class="chip-btn demo-login-btn" data-email="buyer@tarikh.com">Buyer</button>
+            <button type="button" class="chip-btn demo-login-btn" data-email="pro@tarikh.com">Pro Artist</button>
+            <button type="button" class="chip-btn demo-login-btn" data-email="basic@tarikh.com">Basic Artist</button>
+            <button type="button" class="chip-btn demo-login-btn" data-email="admin@tarikh.com">Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden">
+        <div class="control-group">
+          <label>Full Name / Organization</label>
+          <input type="text" id="reg-name" required placeholder="e.g., Ayesha Rahman" />
+        </div>
+        <div class="control-row-2">
+          <div class="control-group">
+            <label>Email</label>
+            <input type="email" id="reg-email" required placeholder="name@example.com" />
+          </div>
+          <div class="control-group">
+            <label>Phone (BD)</label>
+            <input type="text" id="reg-phone" required placeholder="+88017XXXXXXXX" />
+          </div>
+        </div>
+        <div class="control-row-2">
+          <div class="control-group">
+            <label>Password (min 6 chars)</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="******" />
+          </div>
+          <div class="control-group">
+            <label>Account Role</label>
+            <select id="reg-role">
+              <option value="customer">Customer / Corporate Buyer</option>
+              <option value="photographer">Local Photographer (Artist)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- INVOICE MODAL (PRINTABLE PDF)                         -->
+  <!-- ===================================================== -->
+  <div id="invoice-modal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" id="btn-close-invoice">&times;</button>
+      <div id="invoice-body"></div>
+      <div class="invoice-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF Invoice</button>
+        <button class="btn btn-outline" id="btn-close-invoice-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
